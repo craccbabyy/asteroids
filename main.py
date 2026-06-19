@@ -27,9 +27,12 @@ def main():
                 return
 
         screen.fill("black")
+        
         player.draw(screen)
         dt = clock.tick(60) / 1000
         
+        # update the player position/orientation on screen before rendering
+        player.update(dt)
 
         # refresh window - CALL THIS LAST
         pygame.display.flip()
