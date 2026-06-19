@@ -1,11 +1,10 @@
 import pygame
-from constants import PLAYER_RADIUS as radius, PLAYER_TURN_SPEED as speed
-from constants import LINE_WIDTH as width 
+from constants import * 
 from circleshape import CircleShape
 
 class Player(CircleShape):
     def __init__(self, x, y):
-        super().__init__(x, y, radius)
+        super().__init__(x, y, radius=PLAYER_RADIUS)
         
         self.rotation = 0
 
@@ -18,10 +17,10 @@ class Player(CircleShape):
         return [a, b, c]        
     
     def draw(self, screen: pygame.Surface): 
-        pygame.draw.polygon(screen, color="white", points=self.triangle(), width=width)
+        pygame.draw.polygon(screen, color="white", points=self.triangle(), width=LINE_WIDTH)
 
     def rotate(self, dt):
-        self.rotation += (speed * dt)
+        self.rotation += (PLAYER_TURN_SPEED * dt)
 
     def update(self, dt: float) -> None:
         keys = pygame.key.get_pressed()
@@ -29,4 +28,15 @@ class Player(CircleShape):
         if keys[pygame.K_a]:
             self.rotate(dt=(0 - dt))
         if keys[pygame.K_d]:
-            self.rotate(dt)    
+            self.rotate(dt)
+        if keys[pygame.K_w]:
+            self.move(dt)
+        if keys[pygame.K_s]:
+            self.move(dt=(0 - dt))
+            
+    def move(self, dt):
+        unit_vector = pygame.Vector2(0, 1)
+        rotated_vector = unit_vector.rotate(self.rotation)
+        rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
+        self.position += rotated_with_speed_vector
+
