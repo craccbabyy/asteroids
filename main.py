@@ -15,9 +15,14 @@ def main():
     clock = pygame.time.Clock()
     dt = 0.0
 
+    # set containers on Player class
+    updatable= pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+    
     # instantiate a player object 
     player = Player(x=(SCREEN_WIDTH / 2), y=(SCREEN_HEIGHT / 2))
-
+    
     while True:
         log_state()
         
@@ -27,12 +32,18 @@ def main():
                 return
 
         screen.fill("black")
+        # update 
+        updatable.update(dt)
         
-        player.draw(screen)
+        #player.draw(screen)
+        for item in drawable:
+            item.draw(screen)        
+        
         dt = clock.tick(60) / 1000
         
-        # update the player position/orientation on screen before rendering
-        player.update(dt)
+        
+        
+
 
         # refresh window - CALL THIS LAST
         pygame.display.flip()
